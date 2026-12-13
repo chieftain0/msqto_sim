@@ -1,0 +1,21 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output and per-run data (copy runs worth keeping into results/)
+bridge/build/
+runtime/
+logs/
+
+# Editor and operating-system temporary files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local secrets
+.env
+.env.*
+!.env.example
