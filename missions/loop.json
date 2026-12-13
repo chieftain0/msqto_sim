@@ -1,0 +1,8 @@
+{
+  "_note": "Two laps of the ring corridor in worlds/loop.sdf, on the centre line: fly.py waypoints missions/loop.json (Gazebo, loop world). tools/slam_sim.py explores by wall following instead.",
+  "frame": "world",
+  "height_m": 0.8,
+  "hold_s": 0.0,
+  "waypoints": [[4, 0], [4, 3], [0, 3], [0, 0],
+                [4, 0], [4, 3], [0, 3], [0, 0]]
+}

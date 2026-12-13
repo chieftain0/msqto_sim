@@ -1,0 +1,24 @@
+# The simplified flow (fly.py --attitude betaflight --position odom-ekf; run.sh odom):
+# ONE robot_localization EKF, odom -> base_link. It fuses guide 4 (msqto_sim/tof_estimate.py):
+#   pose0  guide4/pose  x, y, yaw in the odom frame: measured against the walls, so it does
+#                       not build up error like integrated velocity; yaw is Betaflight's heading
+#                       corrected by the walls inside guide 4 (--wall-heading)
+#   twist0 odom/twist   vx, vy in base_link
+# The original sparse-gslam then gives map -> odom on top (msqto_sim/slam_original.py, its T),
+# and fly.py flies on map -> odom -> base_link. No IMU here: Betaflight has the IMU.
+# Stddevs of the inputs: bridge parameters g4_xy_stddev, g4_yaw_stddev, twist_stddev.
+ekf_odom_node:
+  ros__parameters:
+    frequency: 50.0
+    two_d_mode: true
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+    pose0: guide4/pose
+    pose0_config: [true,  true,  false, false, false, true,  false, false, false, false, false, false, false, false, false]
+    pose0_queue_size: 10
+    twist0: odom/twist
+    twist0_config: [false, false, false, false, false, false, true,  true,  false, false, false, false, false, false, false]
+    twist0_queue_size: 10

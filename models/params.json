@@ -1,0 +1,19 @@
+{
+  "_note": "Provisional values. Edit, then run: python3 models/build_model.py",
+  "motor": "HGLRC SPECTER 1003 10000KV",
+  "battery": "2S provisional P30B pack",
+  "max_thrust_per_rotor_n": 1.20663,
+  "assumed_max_rotor_rad_s": 6000.0,
+  "assumed_motor_tau_up_s": 0.02,
+  "assumed_motor_tau_down_s": 0.03,
+  "assumed_torque_thrust_ratio_m": 0.006,
+  "tof": {
+    "part": "VL53L5CX (multizone ToF)",
+    "zones_per_side": 4,
+    "fov_deg": 45.0,
+    "update_rate_hz": 30,
+    "min_range_m": 0.04,
+    "max_range_m": 4.0,
+    "noise_stddev_m": 0.01
+  }
+}

@@ -1,0 +1,67 @@
+# sparse-gslam parameters for the MSQTO drone (format and meaning: the original's
+# datasets/slam_config_example.yaml). Values follow our earlier Python port
+# (msqto_sim/sparse_gslam, guide 7) where it was tuned for our scale; the rest are the
+# original's defaults.
+
+# odometry noise (the original's crazyflie example)
+std_x: 0.2
+std_y: 1.0
+std_w: 1.0
+# range noise: VL53L5CX ~1 cm, plus the zone footprint; 5 cm
+std_r: 0.05
+std_rpcm: 0.0001
+
+# The sparse "laser": our 4 horizontal sensors x 4 zone columns sit at -172.5 + 15 k deg
+# (front -22.5..22.5, left 67.5..112.5, back, right), so a 24-beam ring at 15 deg holds all
+# 16 columns; the 8 beams between sensors are empty (written as 99 m, beyond range_max).
+# tools/gslam_original.py writes the ring at 7.5 deg (47 values) so the original's
+# log_runner sub-samples every 2nd value: exactly these 24 beams.
+angle_min: -3.010692959690218    # -172.5 deg
+angle_max: 3.010692959690218     #  172.5 deg
+range_min: 0.0
+range_max: 4.0
+scan_size: 24
+# 15 frames per multiscan (2 s at 7.5 Hz), as in our port
+multicloud_size: 360
+
+landmark_max_gap: 0.5
+landmark_max_dist: 10.0
+landmark_assoc_thresh: 0.5
+
+# scan-to-map matching (Cartographer branch and bound)
+last_traj_length: 3.0          # m (original 5; our rooms are small)
+loop_closure_min_score: 0.6    # tuned (gslam_sweep round 1: 0.7 -> mean RMSE 9.8, 0.6 -> 9.2 cm)
+angular_search_window: 0.35    # rad (~20 deg)
+linear_search_window: 1.0      # m
+branch_and_bound_depth: 5
+
+hit_probability: 0.7
+miss_probability: 0.4
+
+max_match_distance: 3.0        # m
+submap_resolution: 0.1         # m
+submap_trajectory_length: 3.0  # m (original 6)
+submap_overlap_poses: 2
+last_submap_not_match: 4
+loop_closing_threads: 4
+
+dcs_phi: 1.0
+
+# try a loop closure every this many frames (2 s at 7.5 Hz)
+match_interval: 15
+data_provider: carmen
+
+visualize_rate: 1
+map_resolution: 0.1
+
+# ---- SoMaSLAM only (https://github.com/ugrm/somaslam): soft Manhattan-world constraints between
+# line landmarks that are nearly parallel or orthogonal. All required by SoMaSLAM; the original
+# ignores them. Starting values: SoMaSLAM's own small-scale config (datasets/custom_straight),
+# whose short segments are closest to our 1.5 m ToF walls; tune with tools/gslam_sweep.py --round 3.
+maximum_constraints: 1               # read but not used by SoMaSLAM (its README)
+landmark_min_length_threshold: 0.5   # m: both landmarks at least this long
+max_past_landmark_ID: 1              # pair with landmarks at most this many IDs older
+max_past_landmark_dist: 5.0          # m: segments within this distance count as close
+min_pl_edge_count: 3                 # the older landmark must have been seen this often
+parallel_ll_info_matrix: 1.0         # weight of a parallel constraint
+orthogonal_ll_info_matrix: 1.0       # weight of an orthogonal constraint

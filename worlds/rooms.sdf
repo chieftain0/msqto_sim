@@ -1,0 +1,211 @@
+<?xml version="1.0" ?>
+<!--
+  Three rooms with flat, axis-aligned walls (an L-shaped floor plan), 1 m doorways and
+  box furniture: a "normal" indoor test for graph SLAM, without the rectangle-only
+  layout of loop.sdf or the curved surfaces of curved.sdf.
+  Launch with:  bash scripts/start_gazebo.sh rooms
+  Mission:      missions/rooms.json
+
+  Top view (x forward, y left, metres). Walls 1.5 m high, no roof. Start S at (0, 0).
+
+     y=5.5 +====================+
+           | [shelf]            |
+           |    R3         [c]  |        [c] column 0.4 x 0.4 at (2.6, 4.3)
+     y=2.5 +=====+   +==========+=================+
+           |     door       [L] |                 |      [L] locker 0.6 x 0.6 at (3.1, 2.1)
+           |    R1             door     R2   [cab]|      [cab] cabinet 0.6 x 0.8 at (5.8, 1.8)
+           |  S                 |                 |
+    y=-0.5 +====================+=================+
+        x=-0.5     1   2      3.5               6.5
+
+  R1: x -0.5..3.5, y -0.5..2.5   R2: x 3.5..6.5, y -0.5..2.5   R3: x -0.5..3.5, y 2.5..5.5
+  Doorways: R1-R2 in the wall x = 3.5 at y 0.5..1.5; R1-R3 in the wall y = 2.5 at x 1..2.
+-->
+<sdf version="1.9">
+  <world name="msqto_rooms">
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- the drone's raw IMU (models/msqto/model.sdf, sensor "imu") -->
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <!-- Required for the ToF (gpu_lidar) sensors to publish. -->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.85 0.9 1 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>3 2.5 -0.05 0 0 0</pose>
+          <geometry><box><size>11 10 0.1</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <pose>3 2.5 -0.05 0 0 0</pose>
+          <geometry><box><size>11 10 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+        <!-- ===================== outer walls (L-shaped flat) ===================== -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>3 -0.55 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>7.2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>7.2 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>6.55 1 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 3.2 1.5</size></box></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>0.9 0.5 0.1 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 3.2 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_north_r2">
+      <static>true</static>
+      <pose>5.05 2.55 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>3.1 0.1 1.5</size></box></geometry>
+          <material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>3.1 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_east_r3">
+      <static>true</static>
+      <pose>3.55 4.05 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 3.1 1.5</size></box></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>0.9 0.5 0.1 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 3.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>1.5 5.55 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>4.2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>4.2 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-0.55 2.5 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 6.2 1.5</size></box></geometry>
+          <material><ambient>0.2 0.4 0.8 1</ambient><diffuse>0.2 0.4 0.8 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 6.2 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <!-- ===================== partitions with 1 m doorways ===================== -->
+    <model name="partition_r1_r2_south">
+      <static>true</static>
+      <pose>3.5 0 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 1 1.5</size></box></geometry>
+          <material><ambient>0.3 0.65 0.35 1</ambient><diffuse>0.3 0.65 0.35 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="partition_r1_r2_north">
+      <static>true</static>
+      <pose>3.5 2 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 1 1.5</size></box></geometry>
+          <material><ambient>0.3 0.65 0.35 1</ambient><diffuse>0.3 0.65 0.35 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="partition_r1_r3_west">
+      <static>true</static>
+      <pose>0.25 2.5 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>1.5 0.1 1.5</size></box></geometry>
+          <material><ambient>0.3 0.65 0.35 1</ambient><diffuse>0.3 0.65 0.35 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>1.5 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="partition_r1_r3_east">
+      <static>true</static>
+      <pose>2.75 2.5 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>1.5 0.1 1.5</size></box></geometry>
+          <material><ambient>0.3 0.65 0.35 1</ambient><diffuse>0.3 0.65 0.35 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>1.5 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <!-- ===================== furniture (taller than the 0.8 m flight height) ===================== -->
+    <model name="cabinet_r2">
+      <static>true</static>
+      <pose>5.8 1.8 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.6 0.8 1.5</size></box></geometry>
+          <material><ambient>0.55 0.4 0.25 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.6 0.8 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="bookshelf_r3">
+      <static>true</static>
+      <pose>0 5.2 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>1.2 0.4 1.5</size></box></geometry>
+          <material><ambient>0.55 0.4 0.25 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>1.2 0.4 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="column_r3">
+      <static>true</static>
+      <pose>2.6 4.3 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.4 0.4 1.5</size></box></geometry>
+          <material><ambient>0.6 0.6 0.65 1</ambient><diffuse>0.6 0.6 0.65 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.4 0.4 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="locker_r1">
+      <static>true</static>
+      <pose>3.1 2.1 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.6 0.6 1.5</size></box></geometry>
+          <material><ambient>0.55 0.4 0.25 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.6 0.6 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <!-- pad: visual only (no collision), so the planner and the ToF model ignore it -->
+    <model name="start_pad">
+      <static>true</static>
+      <pose>0 0 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><cylinder><radius>0.15</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.9 1</ambient><diffuse>0.2 0.2 0.9 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://msqto</uri>
+      <pose>0 0 0.035 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

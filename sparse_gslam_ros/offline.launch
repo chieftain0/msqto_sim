@@ -1,0 +1,17 @@
+<launch>
+    <!-- The original's launch/log_runner.launch without the rviz windows (no display in
+         the container). Runs its log_runner, unchanged, on <dir><name>.log and writes
+         <dir><name>.result. Used by sparse_gslam_ros/run_offline.sh. -->
+    <arg name="dir"/>
+    <arg name="name"/>
+    <arg name="config" default="/sim/sparse_gslam_ros/config/slam.yaml"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="static_tf_pub2" args="0 0 0 0 0 0 1 map odom" />
+    <node pkg="sparse_gslam" type="log_runner" name="log_runner" output="screen" required="true">
+        <param name="realtime" value="false"/>
+        <param name="rate" value="100000"/>
+        <param name="dataset_dir" value="$(arg dir)"/>
+        <param name="dataset_name" value="$(arg name)"/>
+        <rosparam file="$(arg config)" ns="slam"/>
+        <rosparam file="/sim/sparse_gslam_ros/config/line_extractor.yaml" ns="line_extractor"/>
+    </node>
+</launch>

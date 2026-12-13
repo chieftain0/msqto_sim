@@ -1,0 +1,509 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="msqto_1003">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 -0.00875510204082 0 0 0</pose>
+        <mass>0.196</mass>
+        <inertia>
+          <ixx>6.18658166063e-05</ixx>
+          <iyy>8.70658166063e-05</iyy>
+          <izz>9.83277140833e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="electronics">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.4 0.7 1</ambient>
+          <diffuse>0.1 0.4 0.7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="electronics">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.012</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="battery">
+        <pose>0 0 -0.0185 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068 0.04 0.021</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.2 0.25 0.2 1</ambient>
+          <diffuse>0.2 0.25 0.2 1</diffuse>
+        </material>
+      </visual>
+      <collision name="battery">
+        <pose>0 0 -0.0185 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068 0.04 0.021</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="front_marker">
+        <pose>0.019 0 0.007 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.006 0.015 0.002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 0.2 0.1 1</ambient>
+          <diffuse>1 0.2 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="arm_0">
+        <pose>0.015 0.015 0.001 0 0 0.785398163397</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <collision name="arm_0">
+        <pose>0.015 0.015 0.001 0 0 0.785398163397</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_0">
+        <pose>0.03 0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="motor_0">
+        <pose>0.03 0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="arm_1">
+        <pose>-0.015 -0.015 0.001 0 0 -2.35619449019</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <collision name="arm_1">
+        <pose>-0.015 -0.015 0.001 0 0 -2.35619449019</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_1">
+        <pose>-0.03 -0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="motor_1">
+        <pose>-0.03 -0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="arm_2">
+        <pose>0.015 -0.015 0.001 0 0 -0.785398163397</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <collision name="arm_2">
+        <pose>0.015 -0.015 0.001 0 0 -0.785398163397</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_2">
+        <pose>0.03 -0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="motor_2">
+        <pose>0.03 -0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="arm_3">
+        <pose>-0.015 0.015 0.001 0 0 2.35619449019</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <collision name="arm_3">
+        <pose>-0.015 0.015 0.001 0 0 2.35619449019</pose>
+        <geometry>
+          <box>
+            <size>0.0424264068712 0.005 0.003</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_3">
+        <pose>-0.03 0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="motor_3">
+        <pose>-0.03 0.03 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.00685</radius>
+            <length>0.0092</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+    <link name="rotor_0">
+      <pose>0.03 0.03 0.018 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1.00083333333e-07</ixx>
+          <iyy>1.00083333333e-07</iyy>
+          <izz>2e-07</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.02</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.9 0.4 0.1 0.5</ambient>
+          <diffuse>0.9 0.4 0.1 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>msqto</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.03</timeConstantDown>
+      <maxRotVelocity>6000.0</maxRotVelocity>
+      <motorConstant>3.35175e-08</motorConstant>
+      <momentConstant>0.006</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>0</actuator_number>
+      <rotorDragCoefficient>0</rotorDragCoefficient>
+      <rollingMomentCoefficient>0</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>100</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_1">
+      <pose>-0.03 -0.03 0.018 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1.00083333333e-07</ixx>
+          <iyy>1.00083333333e-07</iyy>
+          <izz>2e-07</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.02</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.9 0.4 0.1 0.5</ambient>
+          <diffuse>0.9 0.4 0.1 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>msqto</robotNamespace>
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.03</timeConstantDown>
+      <maxRotVelocity>6000.0</maxRotVelocity>
+      <motorConstant>3.35175e-08</motorConstant>
+      <momentConstant>0.006</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>1</actuator_number>
+      <rotorDragCoefficient>0</rotorDragCoefficient>
+      <rollingMomentCoefficient>0</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>100</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_2">
+      <pose>0.03 -0.03 0.018 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1.00083333333e-07</ixx>
+          <iyy>1.00083333333e-07</iyy>
+          <izz>2e-07</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.02</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.8 0.7 0.5</ambient>
+          <diffuse>0.1 0.8 0.7 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>msqto</robotNamespace>
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.03</timeConstantDown>
+      <maxRotVelocity>6000.0</maxRotVelocity>
+      <motorConstant>3.35175e-08</motorConstant>
+      <momentConstant>0.006</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>2</actuator_number>
+      <rotorDragCoefficient>0</rotorDragCoefficient>
+      <rollingMomentCoefficient>0</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>100</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_3">
+      <pose>-0.03 0.03 0.018 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1.00083333333e-07</ixx>
+          <iyy>1.00083333333e-07</iyy>
+          <izz>2e-07</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.02</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.8 0.7 0.5</ambient>
+          <diffuse>0.1 0.8 0.7 0.5</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>msqto</robotNamespace>
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.03</timeConstantDown>
+      <maxRotVelocity>6000.0</maxRotVelocity>
+      <motorConstant>3.35175e-08</motorConstant>
+      <momentConstant>0.006</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>3</actuator_number>
+      <rotorDragCoefficient>0</rotorDragCoefficient>
+      <rollingMomentCoefficient>0</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>100</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-control-system" name="gz::sim::systems::MulticopterVelocityControl">
+      <robotNamespace>msqto</robotNamespace>
+      <commandSubTopic>cmd_vel</commandSubTopic>
+      <enableSubTopic>enable</enableSubTopic>
+      <comLinkName>base_link</comLinkName>
+      <velocityGain>0.6 0.6 0.6</velocityGain>
+      <attitudeGain>0.00686722250417 0.00938722250417 0.0106327714083</attitudeGain>
+      <angularRateGain>0.00137344450083 0.00187744450083 0.00212655428167</angularRateGain>
+      <maximumLinearAcceleration>1 1 1</maximumLinearAcceleration>
+      <maximumLinearVelocity>0.5 0.5 0.5</maximumLinearVelocity>
+      <maximumAngularVelocity>0 0 0.5</maximumAngularVelocity>
+      <rotorConfiguration>
+        <rotor>
+          <jointName>rotor_0_joint</jointName>
+          <forceConstant>3.35175e-08</forceConstant>
+          <momentConstant>0.006</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_1_joint</jointName>
+          <forceConstant>3.35175e-08</forceConstant>
+          <momentConstant>0.006</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_2_joint</jointName>
+          <forceConstant>3.35175e-08</forceConstant>
+          <momentConstant>0.006</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_3_joint</jointName>
+          <forceConstant>3.35175e-08</forceConstant>
+          <momentConstant>0.006</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+      </rotorConfiguration>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>100</odom_publish_frequency>
+      <odom_topic>/msqto/odometry</odom_topic>
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+  </model>
+</sdf>

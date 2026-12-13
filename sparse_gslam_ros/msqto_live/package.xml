@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>msqto_live</name>
+  <version>0.1.0</version>
+  <description>Live adapter (ZeroMQ) for the unchanged sparse-gslam library: MSQTO flight code in, corrected pose out.</description>
+  <maintainer email="msqto@example.com">MSQTO</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf</depend>
+  <depend>tf2_ros</depend>
+  <depend>pcl_ros</depend>
+  <depend>visualization_msgs</depend>
+  <depend>sparse_gslam</depend>
+  <depend>ls_extractor</depend>
+</package>

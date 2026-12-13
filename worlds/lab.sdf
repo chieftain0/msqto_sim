@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<!--
+  Empty lab: a 10 x 10 m floor and the MSQTO drone. Same physics as the validated
+  hover / rise / waypoint runs. Launch with:  bash scripts/start_gazebo.sh lab
+-->
+<sdf version="1.9">
+  <world name="msqto_lab">
+    <!-- 1 ms physics step, run at real time. Betaflight runs on the wall clock,
+         so the simulation must keep up with real time (watch "RTF" in the GUI). -->
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+
+    <!-- World "systems" (Gazebo plugins). Physics moves bodies, UserCommands lets the
+         GUI/CLI spawn and move things, SceneBroadcaster sends the scene to the GUI. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- the drone's raw IMU (models/msqto/model.sdf, sensor "imu") -->
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <!-- The ToF sensors only produce data when the Sensors system is loaded. It needs
+         rendering (GPU or software OpenGL) and costs CPU, so it is off here.
+         Uncomment to read ToF in the empty lab:
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    -->
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.85 0.9 1 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.5 0.2 -1</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <visual name="floor">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>10 10 0.1</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+        <collision name="floor">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>10 10 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- models/msqto is found through GZ_SIM_RESOURCE_PATH (set by start_gazebo.sh).
+         Spawned 35 mm up; it drops and settles on its battery at z ~ 0.029 m. -->
+    <include>
+      <uri>model://msqto</uri>
+      <pose>0 0 0.035 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

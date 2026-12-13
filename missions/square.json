@@ -1,0 +1,13 @@
+{
+  "description": "0.5 m square at 1 m height, relative to the take-off point (same as the old 'waypoints' mission).",
+  "frame": "start",
+  "height_m": 1.0,
+  "hold_s": 3.0,
+  "waypoints": [
+    [0.0, 0.0],
+    [0.5, 0.0],
+    [0.5, 0.5],
+    [0.0, 0.5],
+    [0.0, 0.0]
+  ]
+}

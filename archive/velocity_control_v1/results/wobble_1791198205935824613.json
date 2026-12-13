@@ -1,0 +1,58 @@
+{
+  "mission": "wobble",
+  "status": "complete",
+  "velocity_source": "filtered finite differences of world pose",
+  "model_report": {
+    "mass_kg": 0.2,
+    "com_body_m": [
+      0.0,
+      0.0,
+      -0.00822
+    ],
+    "inertia_com_kg_m2": [
+      [
+        6.867222504166668e-05,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.38722250416667e-05,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0001063277140833333
+      ]
+    ],
+    "motor_constant": 3.35175e-08,
+    "attitude_gain": [
+      0.006867222504166668,
+      0.009387222504166669,
+      0.01063277140833333
+    ],
+    "rate_gain": [
+      0.0013734445008333337,
+      0.0018774445008333338,
+      0.0021265542816666662
+    ],
+    "physics_step_s": 0.001,
+    "hover_rotor_rad_s": 3825.4602783800296,
+    "rotor_speed_is_assumed_not_measured": true,
+    "config": {
+      "motor": "HGLRC SPECTER 1003 10000KV",
+      "battery": "2S provisional P30B pack",
+      "max_thrust_per_rotor_n": 1.20663,
+      "assumed_max_rotor_rad_s": 6000.0,
+      "assumed_motor_tau_up_s": 0.02,
+      "assumed_motor_tau_down_s": 0.03,
+      "assumed_torque_thrust_ratio_m": 0.006,
+      "attitude_natural_frequency_rad_s": 10.0,
+      "attitude_damping_ratio": 1.0
+    }
+  },
+  "log": "wobble_1791198205935824613.csv",
+  "reason": "",
+  "final_phase": "LANDED"
+}

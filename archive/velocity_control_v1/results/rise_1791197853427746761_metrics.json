@@ -1,0 +1,59 @@
+{
+  "samples": 7583,
+  "duration_s": 75.89,
+  "max_abs_roll_deg": 0.000468469946282109,
+  "max_abs_pitch_deg": 0.00034509373740039203,
+  "max_position_error_m": 1.0,
+  "final_phase": "LANDED",
+  "steady_windows": {
+    "TAKEOFF_HOLD": {
+      "roll_deg_mean": -1.2829352632722505e-05,
+      "roll_deg_std_about_mean": 0.00019529984635148457,
+      "roll_deg_peak_to_peak": 0.0007177995284385645,
+      "pitch_deg_mean": -9.55257921330442e-06,
+      "pitch_deg_std_about_mean": 0.0001446330042931923,
+      "pitch_deg_peak_to_peak": 0.0005317645103618161,
+      "position_rmse_m": 3.3151834334025194e-06,
+      "window_start_s": 20.880000000000003,
+      "window_end_s": 25.879999999999995,
+      "segment_finished": true
+    },
+    "RISE_HOLD": {
+      "roll_deg_mean": 1.0898584924197711e-10,
+      "roll_deg_std_about_mean": 2.1078103214949932e-10,
+      "roll_deg_peak_to_peak": 1.0088329256180346e-09,
+      "pitch_deg_mean": -1.9991705676850568e-11,
+      "pitch_deg_std_about_mean": 3.6647624631648915e-10,
+      "pitch_deg_peak_to_peak": 1.7937995399073282e-09,
+      "position_rmse_m": 9.136606319399757e-05,
+      "window_start_s": 31.689999999999998,
+      "window_end_s": 36.69,
+      "segment_finished": true
+    },
+    "LOWER_HOLD": {
+      "roll_deg_mean": -6.091070168702145e-11,
+      "roll_deg_std_about_mean": 1.0562042015984667e-10,
+      "roll_deg_peak_to_peak": 2.494095392515404e-10,
+      "pitch_deg_mean": -1.2898360143093907e-11,
+      "pitch_deg_std_about_mean": 2.3798503477379932e-11,
+      "pitch_deg_peak_to_peak": 5.6271662843448773e-11,
+      "position_rmse_m": 0.00010727180693781313,
+      "window_start_s": 44.519999999999996,
+      "window_end_s": 49.519999999999996,
+      "segment_finished": true
+    },
+    "RETURN_HOLD": {
+      "roll_deg_mean": -1.9291526658843888e-10,
+      "roll_deg_std_about_mean": 7.400694593742963e-10,
+      "roll_deg_peak_to_peak": 2.8214822835196497e-09,
+      "pitch_deg_mean": 2.984286996930282e-11,
+      "pitch_deg_std_about_mean": 8.829692350293496e-11,
+      "pitch_deg_peak_to_peak": 3.3271066062605193e-10,
+      "position_rmse_m": 9.160015987678614e-05,
+      "window_start_s": 55.33,
+      "window_end_s": 60.33,
+      "segment_finished": true
+    }
+  },
+  "mission_status": "complete"
+}

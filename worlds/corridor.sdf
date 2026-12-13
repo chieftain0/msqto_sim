@@ -1,0 +1,128 @@
+<?xml version="1.0" ?>
+<!--
+  Straight corridor for ToF-only flight (roadmap M3).
+  Launch with:  bash scripts/start_gazebo.sh corridor
+  Fly with:     fly.py waypoints missions/corridor.json, estimator option "tof"
+                (see the commands in docs/3_navigation_roadmap.md, M3)
+
+  Top view (x forward, y left, metres). Start S at (0, 0) on the centre line, goal G
+  at (4.5, 0). Interior x -0.5..5.5, y -0.5..0.5 (1.0 m wide), walls 1.5 m high, no roof.
+
+        y=+0.5 +==========================================================+
+               |                                                          |
+        y= 0   |  S                                                G      |
+               |                                                          |
+        y=-0.5 +==========================================================+
+             x=-0.5  0                                             4.5   5.5
+
+  The ToF sensors reach 4 m, so from anywhere inside at least one end wall is in
+  range (back wall up to x = 3.5, front wall from x = 1.5): the ToF estimator
+  (msqto_sim/tof_estimate.py) learns the front wall while the back wall still fixes x.
+  The drone spawns at the world origin, which is the estimator's origin too, so its
+  estimate and Gazebo's truth are in the same frame.
+-->
+<sdf version="1.9">
+  <world name="msqto_corridor">
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- the drone's raw IMU (models/msqto/model.sdf, sensor "imu") -->
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <!-- Required for the ToF (gpu_lidar) sensors to publish. -->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.85 0.9 1 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>12 8 0.1</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>12 8 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+        <!-- ===================== walls ===================== -->
+    <model name="wall_left">
+      <static>true</static>
+      <pose>2.5 0.55 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>6.2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>6.2 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_right">
+      <static>true</static>
+      <pose>2.5 -0.55 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>6.2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>6.2 0.1 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_back">
+      <static>true</static>
+      <pose>-0.55 0 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 1.2 1.5</size></box></geometry>
+          <material><ambient>0.2 0.4 0.8 1</ambient><diffuse>0.2 0.4 0.8 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 1.2 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="wall_front">
+      <static>true</static>
+      <pose>5.55 0 0.75 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.1 1.2 1.5</size></box></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>0.9 0.5 0.1 1</diffuse></material></visual>
+        <collision name="collision"><geometry><box><size>0.1 1.2 1.5</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- pads: visual only (no collision), so the planner and the ToF model ignore them -->
+    <model name="start_pad">
+      <static>true</static>
+      <pose>0 0 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><cylinder><radius>0.15</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.9 1</ambient><diffuse>0.2 0.2 0.9 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="goal_pad">
+      <static>true</static>
+      <pose>4.5 0 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><cylinder><radius>0.15</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://msqto</uri>
+      <pose>0 0 0.035 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

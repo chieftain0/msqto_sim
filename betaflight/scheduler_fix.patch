@@ -1,0 +1,17 @@
+diff --git a/src/main/scheduler/scheduler.c b/src/main/scheduler/scheduler.c
+index b8974f8..f017ff6 100644
+--- a/src/main/scheduler/scheduler.c
++++ b/src/main/scheduler/scheduler.c
+@@ -546,7 +546,11 @@ FAST_CODE void scheduler(void)
+              * task is non-deterministic
+              * Recover as best we can, advancing scheduling by a whole number of cycles
+              */
+-            nextTargetCycles += desiredPeriodCycles * (1 + (schedLoopRemainingCycles / -desiredPeriodCycles));
++            // MSQTO fix: land on the most recent overdue deadline (remaining in (-period, 0]) so the
++            // gyro task runs now. The original "1 +" placed it 1..period in the future, which can never
++            // fall below schedLoopStartCycles when that has decayed to its 1-cycle minimum, freezing
++            // the GYRO/PID/RX tasks permanently after one overrun (seen on fast hosts in SITL).
++            nextTargetCycles += desiredPeriodCycles * (schedLoopRemainingCycles / -desiredPeriodCycles);
+             schedLoopRemainingCycles = cmpTimeCycles(nextTargetCycles, nowCycles);
+         }
+ 

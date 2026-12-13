@@ -1,0 +1,20 @@
+# imu_filter_madgwick (https://github.com/CCNYRoboticsLab/imu_tools), parameters only.
+# No magnetometer on the drone: yaw is integrated from the gyro (it drifts with gyro bias;
+# graph SLAM corrects it, map -> odom). Roll and pitch come from the gyro; the accelerometer
+# only keeps them from drifting (see gain).
+imu_filter:
+  ros__parameters:
+    use_mag: false
+    world_frame: "enu"          # ROS convention (REP-103): x forward, y left, z up
+    fixed_frame: "odom"
+    publish_tf: false
+    # Accelerometer correction weight. NOT the package default 0.1: on a multicopter the
+    # accelerometer measures mostly thrust, along the body's own z axis whatever the tilt, so
+    # it "sees" level flight; at 0.1 the estimate was pulled to level within ~1 s and read
+    # ~0 deg while the drone pitched 11.5 deg (Gazebo 20261204_164659: the position estimate
+    # fell behind, the drone flew into a wall). 0.005: tilt from the gyro, the accelerometer
+    # only removes slow drift (0.005 rad/s > the ~0.1 deg/s = 0.0017 rad/s gyro bias).
+    gain: 0.005
+    zeta: 0.0                   # gyro drift estimation: needs a magnetometer to be useful
+    remove_gravity_vector: false
+    orientation_stddev: 0.0

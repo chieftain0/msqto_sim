@@ -1,0 +1,11 @@
+<launch>
+    <!-- The original sparse-gslam running live for fly.py (estimator graphslam-original):
+         our adapter node msqto_live/live_runner with the same parameters as the offline runs.
+         Started by sparse_gslam_ros/run_live.sh. -->
+    <arg name="config" default="/sim/sparse_gslam_ros/config/slam.yaml"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="static_tf_map_odom" args="0 0 0 0 0 0 1 map odom" />
+    <node pkg="msqto_live" type="live_runner" name="live_runner" output="screen" required="true">
+        <rosparam file="$(arg config)" ns="slam"/>
+        <rosparam file="/sim/sparse_gslam_ros/config/line_extractor.yaml" ns="line_extractor"/>
+    </node>
+</launch>

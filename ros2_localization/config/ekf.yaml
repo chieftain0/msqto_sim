@@ -1,0 +1,90 @@
+# robot_localization EKFs (https://github.com/cra-ros-pkg/robot_localization), parameters only.
+# Frames (REP-105):
+#   base_link  the drone
+#   odom       smooth, continuous frame: never jumps, but drifts
+#   map        the corrected frame: anchored by graph SLAM, can jump when SLAM corrects
+# Two EKF instances, the package's documented setup for odometry + a global position source:
+#   ekf_filter_node (odom EKF): IMU + ToF velocity               -> odometry/filtered, tf odom -> base_link
+#   ekf_map_node    (map EKF):  IMU yaw rate + ToF velocity
+#                               + the ORIGINAL sparse-gslam pose
+#                               (+ heading from straight walls)   -> odometry/map,      tf map -> odom
+# Step A uses the odom EKF's attitude only. Step B (fly.py --position ros2) flies on the map EKF.
+
+ekf_filter_node:
+  ros__parameters:
+    frequency: 50.0
+    two_d_mode: true            # planar: x, y, yaw (height comes from the down ToF, as before)
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    imu0: imu/data
+    #              x      y      z      roll   pitch  yaw    vx     vy     vz     vroll  vpitch vyaw   ax     ay     az
+    imu0_config: [false, false, false, false, false, true,  false, false, false, false, false, true,  false, false, false]
+    imu0_differential: false
+    imu0_relative: false
+    imu0_queue_size: 20
+    imu0_remove_gravitational_acceleration: true
+
+    # body-frame velocity from the ToF estimate (step B; absent in step A, which is fine)
+    twist0: odom/twist
+    twist0_config: [false, false, false, false, false, false, true,  true,  false, false, false, false, false, false, false]
+    twist0_queue_size: 10
+
+ekf_map_node:
+  ros__parameters:
+    frequency: 50.0
+    two_d_mode: true
+    publish_tf: true            # map -> odom (needs odom -> base_link from the odom EKF)
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: map
+    # SLAM answers a few frames late: keep 2 s of history and re-run the filter from the
+    # measurement's time stamp when a late pose arrives
+    smooth_lagged_data: true
+    history_length: 2.0
+
+    imu0: imu/data
+    # yaw RATE only: absolute yaw here comes from SLAM (the IMU's yaw is the gyro's drifting integral)
+    imu0_config: [false, false, false, false, false, false, false, false, false, false, false, true,  false, false, false]
+    imu0_queue_size: 20
+    imu0_remove_gravitational_acceleration: true
+
+    twist0: odom/twist
+    twist0_config: [false, false, false, false, false, false, true,  true,  false, false, false, false, false, false, false]
+    twist0_queue_size: 10
+
+    # the original sparse-gslam's corrected pose (x, y, yaw), one per SLAM frame (7.5 Hz)
+    pose0: slam/pose
+    pose0_config: [true,  true,  false, false, false, true,  false, false, false, false, false, false, false, false, false]
+    pose0_queue_size: 10
+
+    # heading from straight walls (fly.py --wall-heading; msqto_sim/wall_heading.py): yaw only.
+    # Absent without --wall-heading, which is fine. A reading more than 3 sigma (Mahalanobis)
+    # from the estimate is rejected: walls that are not axis-aligned.
+    pose1: wall/heading
+    pose1_config: [false, false, false, false, false, true,  false, false, false, false, false, false, false, false, false]
+    pose1_queue_size: 10
+    pose1_rejection_threshold: 3.0
+
+    # Trust the velocity (guide 4) short-term; SLAM only removes slow drift: robot_localization's
+    # default process noise with x / y 0.05 -> 0.001, and a loose SLAM pose (pose_xy_stddev 0.25
+    # in msqto_bridge.py). Before 7 Dec: defaults and pose_xy_stddev 0.05.
+    process_noise_covariance: [0.001, 0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.001, 0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.06, 0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.03, 0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.03, 0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.06, 0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.025, 0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.025, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.04, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.01, 0.0,    0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.01, 0.0,    0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.02, 0.0,    0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.01, 0.0,    0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.01, 0.0,
+                               0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.015]

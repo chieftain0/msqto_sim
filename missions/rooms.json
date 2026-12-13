@@ -1,0 +1,10 @@
+{
+  "_note": "Two laps through the three rooms of worlds/rooms.sdf (flat walls, 1 m doorways, furniture): R1 -> R2 and back through the x = 3.5 doorway, then R1 -> R3 round the column and back through the y = 2.5 doorway. fly.py waypoints missions/rooms.json --estimator graphslam (Gazebo, rooms world).",
+  "frame": "world",
+  "height_m": 0.8,
+  "hold_s": 0.0,
+  "waypoints": [[2.5, 0], [2.5, 1.0], [4.5, 1.0], [5.8, 0.2], [4.5, 1.0], [1.5, 1.0],
+                [1.5, 3.5], [0.2, 3.3], [0.2, 4.4], [1.8, 4.8], [1.5, 3.5], [1.5, 1.0], [0, 1.0], [0, 0],
+                [2.5, 0], [2.5, 1.0], [4.5, 1.0], [5.8, 0.2], [4.5, 1.0], [1.5, 1.0],
+                [1.5, 3.5], [0.2, 3.3], [0.2, 4.4], [1.8, 4.8], [1.5, 3.5], [1.5, 1.0], [0, 1.0], [0, 0]]
+}

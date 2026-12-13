@@ -1,0 +1,35 @@
+{
+  "samples": 5923,
+  "duration_s": 59.28,
+  "max_abs_roll_deg": 0.0004397752775126614,
+  "max_abs_pitch_deg": 4.2549774893017505,
+  "max_position_error_m": 1.000000671237656,
+  "final_phase": "LANDED",
+  "steady_windows": {
+    "TAKEOFF_HOLD": {
+      "roll_deg_mean": 5.163857619372967e-06,
+      "roll_deg_std_about_mean": 0.0002014249480357831,
+      "roll_deg_peak_to_peak": 0.0007310902488771426,
+      "pitch_deg_mean": -8.629084354104971e-07,
+      "pitch_deg_std_about_mean": 3.387464772475087e-05,
+      "pitch_deg_peak_to_peak": 0.00012451975448220975,
+      "position_rmse_m": 3.22692746584355e-06,
+      "window_start_s": 20.880000000000003,
+      "window_end_s": 25.880000000000003,
+      "segment_finished": true
+    },
+    "RECOVER": {
+      "roll_deg_mean": -2.471365113110865e-10,
+      "roll_deg_std_about_mean": 5.5433978461338065e-09,
+      "roll_deg_peak_to_peak": 2.395793765587942e-08,
+      "pitch_deg_mean": 1.1352471861614151e-05,
+      "pitch_deg_std_about_mean": 0.00019237075974068494,
+      "pitch_deg_peak_to_peak": 0.0008178907919579808,
+      "position_rmse_m": 2.5490691845929433e-06,
+      "window_start_s": 38.730000000000004,
+      "window_end_s": 43.730000000000004,
+      "segment_finished": true
+    }
+  },
+  "mission_status": "complete"
+}
